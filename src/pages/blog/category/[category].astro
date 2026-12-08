@@ -19,7 +19,7 @@ const posts = (await getCollection('blog'))
 
 <html lang="zh-CN">
 	<head><BaseHead title={`${category.name} · ${SITE_TITLE}`} description={category.description} /></head>
-	<body>
+	<body class="category-page">
 		<Header />
 		<main>
 			<a class="back" href="/blog/">← 返回全部栏目</a>
@@ -38,10 +38,50 @@ const posts = (await getCollection('blog'))
 </html>
 
 <style>
+	.category-page {
+		min-height: 100vh;
+		background:
+			linear-gradient(rgba(250, 252, 246, 0.38), rgba(249, 246, 241, 0.54)),
+			url('/category-background.png') center / cover fixed no-repeat;
+	}
+	.category-page :global(header),
+	.category-page main,
+	.category-page :global(footer) {
+		position: relative;
+		z-index: 1;
+	}
+	.category-page main {
+		margin-top: 3rem;
+		margin-bottom: 3rem;
+		padding: 3rem 3.5rem;
+		border: 1px solid rgba(255, 255, 255, 0.72);
+		border-radius: 28px;
+		background: rgba(255, 253, 249, 0.84);
+		box-shadow: 0 20px 60px rgba(34, 67, 43, 0.16);
+		backdrop-filter: blur(10px);
+	}
 	.back { display: inline-block; margin-bottom: 1.5rem; color: #795d62; text-decoration: none; }
 	.description { color: rgb(var(--gray)); }
 	.empty { margin-top: 2rem; padding: 2rem; border-radius: 18px; background: #fff8f5; color: rgb(var(--gray)); text-align: center; }
 	ul { margin: 2rem 0 0; padding: 0; list-style: none; }
 	li { border-bottom: 1px solid rgb(var(--gray-light)); }
 	li a { display: flex; justify-content: space-between; padding: 1rem 0; color: inherit; text-decoration: none; }
+	li a:hover strong { color: #326044; }
+
+	@media (max-width: 720px) {
+		.category-page {
+			background-position: 62% center;
+			background-attachment: scroll;
+		}
+		.category-page main {
+			margin-top: 1.5rem;
+			margin-bottom: 1.5rem;
+			padding: 2rem 1.25rem;
+			border-radius: 20px;
+		}
+		li a {
+			align-items: flex-start;
+			gap: 1rem;
+		}
+	}
 </style>

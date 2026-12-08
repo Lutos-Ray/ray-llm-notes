@@ -3,57 +3,144 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import '@fontsource/zcool-kuaile';
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
 	</head>
-	<body>
+	<body class="home-page">
 		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to
-				build a personal website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your{' '}
-				<code>astro.config.mjs</code> file. You can customize your setup with{' '}
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like
-				Tailwind, React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>
-					Edit this page in <code>src/pages/index.astro</code>
-				</li>
-				<li>
-					Edit the site header items in <code>src/components/Header.astro</code>
-				</li>
-				<li>
-					Add your name to the footer in <code>src/components/Footer.astro</code>
-				</li>
-				<li>
-					Check out the included blog posts in <code>src/content/blog/</code>
-				</li>
-				<li>
-					Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code>
-				</li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to{' '}
-				<a href="https://docs.astro.build/">read the docs</a> or{' '}
-				<a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out{' '}
-				<a href="https://github.com/Charca/astro-blog-template">astro-blog-template</a> by{' '}
-				<a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
+		<main class="home-main">
+			<div class="home-copy">
+				<p class="eyebrow">RAY · LLM NOTES</p>
+				<h1>{SITE_TITLE}</h1>
+				<p class="slogan">{SITE_DESCRIPTION}</p>
+				<a class="read-button" href="/blog/">阅读文章 <span>→</span></a>
+			</div>
 		</main>
+		<img class="plush-cutout" src="/plush-cutout.png" alt="" aria-hidden="true" />
 		<Footer />
 	</body>
 </html>
+
+<style>
+	:global(body.home-page) {
+		min-height: 100vh;
+		background:
+			radial-gradient(circle at 78% 18%, rgba(255, 225, 232, 0.8), transparent 32%),
+			linear-gradient(135deg, #fffaf3 0%, #f8f0e8 48%, #f6e4e8 100%);
+	}
+
+	.home-main {
+		display: flex;
+		min-height: 68vh;
+		align-items: center;
+	}
+
+	.home-copy {
+		position: relative;
+		width: min(560px, calc(100% - 2rem));
+		padding: clamp(2rem, 5vw, 3.75rem);
+		overflow: hidden;
+		border: 1px solid rgba(255, 255, 255, 0.86);
+		border-radius: 2rem;
+		background: linear-gradient(145deg, rgba(255, 255, 255, 0.84), rgba(255, 249, 247, 0.64));
+		backdrop-filter: blur(14px);
+		box-shadow: 0 24px 70px rgba(100, 72, 64, 0.13), inset 0 1px 0 white;
+	}
+
+	.home-copy::after {
+		position: absolute;
+		top: -70px;
+		right: -55px;
+		width: 180px;
+		height: 180px;
+		border-radius: 50%;
+		background: rgba(240, 190, 200, 0.2);
+		content: '';
+	}
+
+	.eyebrow {
+		margin: 0 0 1.2rem;
+		color: #9a6f73;
+		font-family: Arial, sans-serif;
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.22em;
+	}
+
+	.home-copy h1 {
+		position: relative;
+		z-index: 1;
+		margin-bottom: 1.25rem;
+		font-family: "ZCOOL KuaiLe", "Microsoft YaHei", sans-serif;
+		font-size: clamp(2.4rem, 4.5vw, 4rem);
+		font-weight: 400;
+		letter-spacing: 0;
+	}
+
+	.slogan {
+		margin: 0 0 0.65rem;
+		color: #795d62;
+		font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+		font-size: 1.05rem;
+		letter-spacing: 0.12em;
+	}
+
+	.plush-cutout {
+		position: fixed;
+		right: 1.5vw;
+		bottom: 0;
+		z-index: 20;
+		width: min(39vw, 570px);
+		max-height: 78vh;
+		object-fit: contain;
+		object-position: right bottom;
+		filter: drop-shadow(0 18px 24px rgba(92, 66, 58, 0.16));
+		pointer-events: none;
+	}
+
+	.read-button {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.7rem;
+		padding: 0.72rem 1.25rem;
+		border-radius: 999px;
+		background: #70565d;
+		box-shadow: 0 8px 20px rgba(112, 86, 93, 0.2);
+		color: white;
+		font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+		font-size: 0.9rem;
+		font-weight: 700;
+		text-decoration: none;
+		transition: transform 160ms ease, box-shadow 160ms ease;
+	}
+
+	.read-button:hover {
+		color: white;
+		transform: translateY(-2px);
+		box-shadow: 0 12px 26px rgba(112, 86, 93, 0.28);
+	}
+
+	.read-button span {
+		font-size: 1.15rem;
+	}
+
+	@media (max-width: 720px) {
+		.home-copy {
+			width: calc(100% - 1.5rem);
+			padding: 1.75rem;
+			border-radius: 1.5rem;
+		}
+
+		.plush-cutout {
+			right: -8vw;
+			width: 68vw;
+			max-height: 55vh;
+			opacity: 0.92;
+		}
+	}
+</style>

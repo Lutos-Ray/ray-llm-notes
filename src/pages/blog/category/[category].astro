@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../../../components/BaseHead.astro';
+import Footer from '../../../components/Footer.astro';
+import FormattedDate from '../../../components/FormattedDate.astro';
+import Header from '../../../components/Header.astro';
+import { SITE_TITLE } from '../../../consts';
+import { categories } from '../../../data/categories';
+
+export function getStaticPaths() {
+	return categories.map((category) => ({ params: { category: category.slug }, props: { category } }));
+}
+
+const { category } = Astro.props;
+const posts = (await getCollection('blog'))
+	.filter((post) => post.data.category === category.slug)
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<html lang="zh-CN">
+	<head><BaseHead title={`${category.name} · ${SITE_TITLE}`} description={category.description} /></head>
+	<body>
+		<Header />
+		<main>
+			<a class="back" href="/blog/">← 返回全部栏目</a>
+			<h1>{category.name}</h1>
+			<p class="description">{category.description}</p>
+			{posts.length === 0 ? (
+				<div class="empty">这个系列还没有文章，敬请期待。</div>
+			) : (
+				<ul>{posts.map((post) => (
+					<li><a href={`/blog/${post.id}/`}><strong>{post.data.title}</strong><FormattedDate date={post.data.pubDate} /></a></li>
+				))}</ul>
+			)}
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.back { display: inline-block; margin-bottom: 1.5rem; color: #795d62; text-decoration: none; }
+	.description { color: rgb(var(--gray)); }
+	.empty { margin-top: 2rem; padding: 2rem; border-radius: 18px; background: #fff8f5; color: rgb(var(--gray)); text-align: center; }
+	ul { margin: 2rem 0 0; padding: 0; list-style: none; }
+	li { border-bottom: 1px solid rgb(var(--gray-light)); }
+	li a { display: flex; justify-content: space-between; padding: 1rem 0; color: inherit; text-decoration: none; }
+</style>

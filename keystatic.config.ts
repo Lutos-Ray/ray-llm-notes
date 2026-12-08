@@ -2,11 +2,11 @@ import { collection, config, fields } from '@keystatic/core';
 import { mark } from '@keystatic/core/content-components';
 
 const categories = [
-	{ label: '强化学习系列', value: '强化学习系列' },
-	{ label: 'Harness 治理', value: 'harness治理' },
-	{ label: 'LLM 基础原理笔记', value: 'LLM基础原理笔记' },
-	{ label: 'RAG 系列', value: 'RAG系列' },
-	{ label: '论文 & 博客阅读系列', value: '论文&博客阅读系列' },
+	{ label: '强化学习系列', value: 'reinforcement-learning' },
+	{ label: 'Harness 治理', value: 'harness-governance' },
+	{ label: 'LLM 基础原理笔记', value: 'llm-fundamentals' },
+	{ label: 'RAG 系列', value: 'rag' },
+	{ label: '论文 & 博客阅读系列', value: 'reading' },
 ];
 
 export default config({
@@ -40,7 +40,7 @@ export default config({
 				category: fields.select({
 					label: '所属栏目',
 					options: categories,
-					defaultValue: '强化学习系列',
+					defaultValue: 'reinforcement-learning',
 				}),
 				heroImage: fields.image({
 					label: '封面图（可选）',
@@ -49,6 +49,7 @@ export default config({
 				}),
 				content: fields.mdx({
 					label: '正文',
+					description: '文章标题会自动显示，正文中不需要再写一次一级标题。',
 					options: {
 						image: {
 							directory: 'src/assets/blog',

@@ -44,8 +44,9 @@ const posts = (await getCollection('blog'))
 		background-image:
 			linear-gradient(rgba(250, 252, 246, 0.38), rgba(249, 246, 241, 0.54)),
 			url('/category-background.png');
-		background-position: center, left center;
-		background-size: cover, 118% auto;
+		background-color: #dfe8cf;
+		background-position: center, right center;
+		background-size: cover, auto 100%;
 		background-attachment: fixed, fixed;
 		background-repeat: no-repeat, no-repeat;
 	}
@@ -72,10 +73,10 @@ const posts = (await getCollection('blog'))
 	}
 	.category-mascot {
 		position: absolute;
-		top: -74px;
-		right: -62px;
+		top: -98px;
+		right: -58px;
 		z-index: 2;
-		width: 205px;
+		width: 310px;
 		max-width: none;
 		filter: drop-shadow(0 12px 14px rgba(49, 67, 51, 0.18));
 		pointer-events: none;
@@ -105,9 +106,9 @@ const posts = (await getCollection('blog'))
 			border-radius: 20px;
 		}
 		.category-mascot {
-			top: -42px;
+			top: -52px;
 			right: -8px;
-			width: 120px;
+			width: 150px;
 		}
 		li a {
 			align-items: flex-start;

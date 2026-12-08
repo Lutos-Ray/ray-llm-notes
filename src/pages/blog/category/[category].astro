@@ -45,7 +45,7 @@ const posts = (await getCollection('blog'))
 			linear-gradient(rgba(250, 252, 246, 0.38), rgba(249, 246, 241, 0.54)),
 			url('/category-background-wide.png');
 		background-color: #dfe8cf;
-		background-position: center, right center;
+		background-position: center, calc(100% + 15vw) center;
 		background-size: cover, auto 100%;
 		background-attachment: fixed, fixed;
 		background-repeat: no-repeat, no-repeat;
@@ -92,7 +92,7 @@ const posts = (await getCollection('blog'))
 
 	@media (max-width: 720px) {
 		.category-page {
-			background-position: center, right center;
+			background-position: center, calc(100% + 28vw) center;
 			background-size: cover, auto 100%;
 			background-attachment: scroll;
 		}

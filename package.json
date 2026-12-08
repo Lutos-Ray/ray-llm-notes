@@ -18,5 +18,8 @@
     "@fontsource/zcool-kuaile": "^5.3.1",
     "astro": "^7.4.14",
     "sharp": "^0.35.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.1"
   }
 }

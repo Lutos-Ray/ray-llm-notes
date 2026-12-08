@@ -1,13 +1,17 @@
 // @ts-check
 
 import mdx from '@astrojs/mdx';
+import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
+import keystatic from '@keystatic/astro';
 import { defineConfig, fontProviders } from 'astro/config';
+
+const isDev = process.argv.includes('dev');
 
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://ray-llm-notes.1429414392.workers.dev',
-	integrations: [mdx(), sitemap()],
+	integrations: [mdx(), react(), ...(isDev ? [keystatic()] : []), sitemap()],
 	fonts: [
 		{
 			provider: fontProviders.local(),

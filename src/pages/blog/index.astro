@@ -16,7 +16,7 @@ const posts = (await getCollection('blog')).sort(
 <!doctype html>
 <html lang="zh-CN">
 	<head><BaseHead title={`文章 · ${SITE_TITLE}`} description={SITE_DESCRIPTION} /></head>
-	<body>
+	<body class="category-index-page">
 		<Header />
 		<main>
 			<h1>文章栏目</h1>
@@ -54,7 +54,16 @@ const posts = (await getCollection('blog')).sort(
 </html>
 
 <style>
-	main { width: 980px; }
+	.category-index-page {
+		min-height: 100vh;
+		background-color: #d9efeb;
+		background-image: url('/blog-index-background.png');
+		background-repeat: no-repeat;
+		background-position: right top;
+		background-size: auto 100vh;
+		background-attachment: fixed;
+	}
+	main { width: 980px; position: relative; z-index: 1; }
 	h1 { margin-bottom: 0.25rem; }
 	.lead { margin-top: 0; color: rgb(var(--gray)); }
 	.category-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 2rem 0 4rem; }
@@ -72,5 +81,9 @@ const posts = (await getCollection('blog')).sort(
 	.posts img { border-radius: 14px; }
 	.posts h3 { margin: 0.5rem 0 0; font-size: 1.1rem; }
 	.posts p { margin: 0; color: rgb(var(--gray)); font-size: 0.8rem; }
-	@media (max-width: 720px) { .category-grid, .posts ul { grid-template-columns: 1fr; } .category-art { width: 40%; } }
+	@media (max-width: 720px) {
+		.category-index-page { background-position: calc(100% + 22vw) top; }
+		.category-grid, .posts ul { grid-template-columns: 1fr; }
+		.category-art { width: 40%; }
+	}
 </style>

@@ -41,9 +41,13 @@ const posts = (await getCollection('blog'))
 <style>
 	.category-page {
 		min-height: 100vh;
-		background:
+		background-image:
 			linear-gradient(rgba(250, 252, 246, 0.38), rgba(249, 246, 241, 0.54)),
-			url('/category-background.png') center / cover fixed no-repeat;
+			url('/category-background.png');
+		background-position: center, left center;
+		background-size: cover, 118% auto;
+		background-attachment: fixed, fixed;
+		background-repeat: no-repeat, no-repeat;
 	}
 	.category-page :global(header),
 	.category-page main,
@@ -58,7 +62,7 @@ const posts = (await getCollection('blog'))
 		margin-top: 3rem;
 		margin-right: auto;
 		margin-bottom: 3rem;
-		margin-left: clamp(2rem, 8vw, 9rem);
+		margin-left: auto;
 		padding: 3rem 3.5rem;
 		border: 1px solid rgba(255, 255, 255, 0.72);
 		border-radius: 28px;
@@ -87,7 +91,8 @@ const posts = (await getCollection('blog'))
 
 	@media (max-width: 720px) {
 		.category-page {
-			background-position: 62% center;
+			background-position: center, 68% center;
+			background-size: cover, cover;
 			background-attachment: scroll;
 		}
 		.category-page main {

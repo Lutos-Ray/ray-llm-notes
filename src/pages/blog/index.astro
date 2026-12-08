@@ -57,10 +57,10 @@ const posts = (await getCollection('blog')).sort(
 	.category-index-page {
 		min-height: 100vh;
 		background-color: #d9efeb;
-		background-image: url('/blog-index-background.png');
+		background-image: url('/blog-index-background-wide.png');
 		background-repeat: no-repeat;
-		background-position: right top;
-		background-size: auto 100vh;
+		background-position: center top;
+		background-size: cover;
 		background-attachment: fixed;
 	}
 	main { width: 980px; position: relative; z-index: 1; }
@@ -82,7 +82,7 @@ const posts = (await getCollection('blog')).sort(
 	.posts h3 { margin: 0.5rem 0 0; font-size: 1.1rem; }
 	.posts p { margin: 0; color: rgb(var(--gray)); font-size: 0.8rem; }
 	@media (max-width: 720px) {
-		.category-index-page { background-position: calc(100% + 22vw) top; }
+		.category-index-page { background-position: 68% top; }
 		.category-grid, .posts ul { grid-template-columns: 1fr; }
 		.category-art { width: 40%; }
 	}
